@@ -1225,7 +1225,7 @@ async def api_presentation(request: web.Request) -> web.Response:
         slides = 0
     if not (config.PPTX_MIN_SLIDES <= slides <= config.PPTX_MAX_SLIDES):
         return web.json_response(
-            {"ok": False, "error": "Некорректное число слайдов (нужно от 3 до 15)."}, status=400
+     {"ok": False, "error": "Некорректное число слайдов (нужно от 3 до 50)."}, status=400
         )
     if is_job_active(telegram_id, "pptx"):
         return web.json_response(
