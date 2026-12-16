@@ -705,7 +705,7 @@ h1,h2,h3,.brand-name,.user-name{letter-spacing:-.02em}
     "Документ отправлен в чат с ботом. Откройте диалог с ботом, чтобы получить файл.": "The document was sent to your chat with the bot. Open the chat to get the file.",
     "Не удалось отправить файл в чат с ботом, поэтому он скачивается напрямую.": "Could not send the file to the chat with the bot, so it is downloaded directly.",
     "Презентация создаётся, файл придёт в чат с ботом. Это займёт несколько минут.": "The presentation is being created, the file will arrive in your chat with the bot. It will take a few minutes.",
-    "Введите число слайдов от 3 до 15": "Enter a number of slides from 3 to 15",
+    "Введите число слайдов от 3 до 50": "Enter a number of slides from 3 to 50",
     "Файл больше 20 МБ": "The file is larger than 20 MB", "Видео больше 50 МБ": "The video is larger than 50 MB",
     "Конвертирую в голосовое…": "Converting to a voice message…",
     "Голосовое сообщение отправлено в чат с ботом.": "The voice message was sent to your chat with the bot.",
@@ -1396,7 +1396,7 @@ h1,h2,h3,.brand-name,.user-name{letter-spacing:-.02em}
     var topic = $id('topicInput').value.trim();
     if (!topic) { showToast('Введите тему'); return; }
     var slides = parseInt($id('slidesInput').value, 10);
-    if (topicKind === 'pptx' && !(slides >= 3 && slides <= 15)) { showToast('Введите число слайдов от 3 до 15'); return; }
+    if (topicKind === 'pptx' && !(slides >= 3 && slides <= 50)) { showToast('Введите число слайдов от 3 до 50'); return; }
     closeSheets();
     generateDoc(topicKind, topic, slides);
   }
