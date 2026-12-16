@@ -284,15 +284,14 @@ def note_choice_keyboard() -> InlineKeyboardMarkup:
     return builder.as_markup()
 
 
-def pptx_count_keyboard() -> InlineKeyboardMarkup:
+def pptx_count_keyboard():
     builder = InlineKeyboardBuilder()
-    for count in (3, 5, 7, 10):
-        builder.button(text=str(n), callback_data=f"pptx:count:{n}") for n in (7, 15, 30, 50)],
-    builder.adjust(4)
-    builder.row(InlineKeyboardButton(text="✏️ Своё число", callback_data="pptx:count:custom")],
-    builder.row(InlineKeyboardButton(text="❌ Отмена", callback_data="pptx:cancel"))
+    for n in (7, 15, 30, 50):
+        builder.button(text=str(n), callback_data=f"pptx:count:{n}")
+    builder.button(text="✏️ Своё число", callback_data="pptx:count:custom")
+    builder.button(text="❌ Отмена", callback_data="pptx:cancel")
+    builder.adjust(4, 1, 1)  # ряды: 4 числа, своё число, отмена
     return builder.as_markup()
-
 
 def admin_keyboard() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
