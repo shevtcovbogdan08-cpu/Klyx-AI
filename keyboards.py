@@ -287,9 +287,9 @@ def note_choice_keyboard() -> InlineKeyboardMarkup:
 def pptx_count_keyboard() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     for count in (3, 5, 7, 10):
-        builder.button(text=str(count), callback_data=f"pptx:count:{count}")
+        builder.button(text=str(n), callback_data=f"pptx:count:{n}") for n in (7, 15, 30, 50)],
     builder.adjust(4)
-    builder.row(InlineKeyboardButton(text="✏️ Своё число", callback_data="pptx:count:custom"))
+    builder.row(InlineKeyboardButton(text="✏️ Своё число", callback_data="pptx:count:custom")],
     builder.row(InlineKeyboardButton(text="❌ Отмена", callback_data="pptx:cancel"))
     return builder.as_markup()
 
