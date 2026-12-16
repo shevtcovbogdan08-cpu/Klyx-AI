@@ -1972,14 +1972,15 @@ async def _launch_pptx(message: Message, user_id: int, state: FSMContext, topic:
     )
 
 
-async def _ask_slide_count(message: Message, state: FSMContext, topic: str) -> None:
+async def _ask_slides_count(message: Message, state: FSMContext, topic: str) -> None:
     await state.clear()
     await state.update_data(pptx_topic=topic[:300])
     await state.set_state(PptxStates.choosing_count)
     await message.answer(
         "📊 Сколько слайдов сделать? Выберите 7, 15, 30 или 50 либо отправьте своё число от 3 до 50.",
-await callback.message.answer("✏️ Отправьте число слайдов от 3 до 50.")
-await message.answer("⚠️ Нужно число от 3 до 50.")
+        reply_markup=pptx_count_kb(),
+    )
+
 
 
 @router.callback_query(F.data.startswith("pptx:count:"))
